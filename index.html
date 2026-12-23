@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XDLauncher 0.0.25 — GTA 6 лаунчер</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; background: #12061F; color: #fff;
+               font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  #intro { position: fixed; inset: 0; background: #000; display: flex; align-items: center;
+           justify-content: center; z-index: 10; }
+  #intro.hidden { display: none; }
+  #ad { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+  #skip { position: absolute; top: 14px; right: 14px; z-index: 11; background: rgba(0, 0, 0, 0.55);
+          color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 20px;
+          padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; }
+  #main { display: none; min-height: 100vh; min-height: 100dvh; padding: 34px 18px 46px;
+          background: radial-gradient(1200px 520px at 50% -80px, #2A0B3D 0%, #12061F 62%); }
+  #main.show { display: block; }
+  .wrap { max-width: 760px; margin: 0 auto; text-align: center; }
+  .logo { width: 118px; height: 118px; filter: drop-shadow(0 0 18px rgba(255,46,138,.65))
+          drop-shadow(0 0 40px rgba(122,60,255,.55)); }
+  h1 { font-size: clamp(36px, 8vw, 62px); letter-spacing: 0.03em; margin-top: 8px; }
+  .sub { color: #C9B5E6; font-size: clamp(15px, 2.4vw, 19px); margin-top: 6px; }
+  .ver { display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 20px;
+         background: #FF2E8A; color: #12061F; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; }
+  .install { display: inline-block; margin-top: 26px; background: linear-gradient(90deg, #FF2E8A, #7A3CFF);
+             color: #fff; text-decoration: none; font-weight: 800; font-size: 20px;
+             padding: 17px 54px; border-radius: 30px; letter-spacing: 0.02em;
+             box-shadow: 0 0 26px rgba(255,46,138,.45); }
+  .install:active { filter: brightness(0.85); }
+  .meta { margin-top: 12px; font-size: 13px; color: #9A88B8; }
+  h2 { font-size: 26px; margin-top: 46px; letter-spacing: 0.02em; }
+  .panel { margin-top: 16px; text-align: left; background: rgba(26, 10, 44, 0.9);
+           border: 2px solid rgba(255, 46, 138, 0.45); border-radius: 22px; padding: 12px 16px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+         padding: 13px 10px; border-bottom: 1px solid rgba(122, 60, 255, 0.3); font-size: 16px; }
+  .row:last-child { border-bottom: none; }
+  .row span { color: #C9B5E6; }
+  .row b { color: #fff; font-weight: 700; }
+  .load { margin-top: 16px; text-align: left; background: rgba(26, 10, 44, 0.9);
+          border: 2px solid rgba(72, 208, 255, 0.4); border-radius: 22px; padding: 18px 18px 20px; }
+  .load-title { font-size: 30px; font-weight: 900; letter-spacing: 0.03em;
+                background: linear-gradient(90deg, #FF2E8A, #B05CFF, #48D0FF);
+                -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bar { margin-top: 14px; height: 12px; border-radius: 7px; background: #2A0B3D; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 6%; border-radius: 7px;
+           background: linear-gradient(90deg, #FF2E8A, #48D0FF); transition: width 0.35s linear; }
+  .load-status { margin-top: 12px; font-size: 15px; color: #fff; }
+  .load-note { margin-top: 8px; font-size: 13px; color: #9A88B8; }
+  .replay { margin-top: 26px; background: none; border: none; color: #C9B5E6; font-size: 14px;
+            text-decoration: underline; cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+  <section id="intro">
+    <video id="ad" src="xdlauncher-ad-16x9.mp4" playsinline muted autoplay preload="auto"></video>
+    <button id="skip" type="button">Пропустить</button>
+  </section>
+
+  <main id="main">
+    <div class="wrap">
+      <img class="logo" src="logo-vi.png" alt="VI">
+      <h1>XDLauncher</h1>
+      <p class="sub">GTA 6 — лаунчер (без файла игры)</p>
+      <div class="ver">версия 0.0.25</div>
+      <br>
+      <a class="install" id="install" href="xdlauncher-0.0.25.apk" download="xdlauncher-0.0.25.apk">Установить</a>
+      <p class="meta">Android 10–17 · 160 КБ · подпись проверена</p>
+
+      <h2>Настройки лаунчера</h2>
+      <div class="panel">
+        <div class="row"><span>Графика</span><b>Ultra</b></div>
+        <div class="row"><span>Разрешение</span><b>1920 × 1080</b></div>
+        <div class="row"><span>Контейнер</span><b>XDLauncher-VODKA</b></div>
+        <div class="row"><span>Управление</span><b>Геймпад</b></div>
+        <div class="row"><span>Звук</span><b>Вкл</b></div>
+      </div>
+
+      <h2>Загрузка</h2>
+      <div class="load">
+        <div class="load-title">GTA 6</div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="load-status" id="loadText">Обработка файлов GTA 6… 6%</div>
+        <div class="load-note">Урезанные файлы GTA 6 пока что в обработке — лаунчер уже готов, файлы игры добавим позже.</div>
+      </div>
+
+      <button class="replay" type="button" id="replay">Смотреть ролик ещё раз</button>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  var main = document.getElementById('main');
+  var video = document.getElementById('ad');
+  var skip = document.getElementById('skip');
+  var replay = document.getElementById('replay');
+  var done = false;
+  var fallbackTimer = null;
+
+  function showMain() {
+    if (done) return;
+    done = true;
+    clearTimeout(fallbackTimer);
+    intro.classList.add('hidden');
+    main.classList.add('show');
+    window.scrollTo(0, 0);
+  }
+  function armFallback() {
+    clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(function () {
+      if (!done && (video.paused || video.error)) showMain();
+    }, 1200);
+  }
+  function startAd() {
+    done = false;
+    main.classList.remove('show');
+    intro.classList.remove('hidden');
+    try { video.currentTime = 0; } catch (e) {}
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+    armFallback();
+  }
+  video.addEventListener('ended', showMain);
+  video.addEventListener('error', showMain);
+  video.addEventListener('playing', function () { clearTimeout(fallbackTimer); });
+  skip.addEventListener('click', function () { try { video.pause(); } catch (e) {} showMain(); });
+  replay.addEventListener('click', startAd);
+  var p = video.play();
+  if (p && p.catch) p.catch(function () {});
+  armFallback();
+
+  // Фейковая загрузка «как в GTA 6»: ползёт до 82% и замирает — файлы в обработке.
+  var bar = document.getElementById('bar');
+  var loadText = document.getElementById('loadText');
+  var pct = 6;
+  var timer = setInterval(function () {
+    pct = Math.min(82, pct + Math.ceil(Math.random() * 2));
+    bar.style.width = pct + '%';
+    loadText.textContent = pct < 82
+      ? 'Обработка файлов GTA 6… ' + pct + '%'
+      : 'Обработка файлов GTA 6… 82% · файлы ещё в обработке';
+    if (pct >= 82) clearInterval(timer);
+  }, 380);
+})();
+</script>
+</body>
+</html>
